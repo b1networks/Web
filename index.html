@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B1 Networks · Próximamente en Europa</title>
+<meta name="description" content="B1 Networks llega a Europa. Integradores de tecnología y soluciones TI para empresas. Muy pronto.">
+<meta property="og:title" content="B1 Networks">
+<meta property="og:description" content="Próximamente en Europa. Coming soon to Europe.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://b1networks.eu/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='28' font-weight='800' fill='%234cdf69' text-anchor='middle'%3EB1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /*
+    Tokens extraídos de b1networks.com.mx (provisional, hasta recibir
+    los materiales de marca oficiales del equipo de México):
+    - Fuente: Plus Jakarta Sans (títulos 600)
+    - Azul logo:   #0000CC
+    - Verde logo:  #4CDF69
+    - Azul CTA:    #1548E1 (radio 8px)
+    - Texto:       #372244 (berenjena oscuro)
+    - Fondos:      #FFFFFF / #F3F5FE / #ECF0FF
+  */
+  :root {
+    --bg: #ecf0ff;
+    --surface: #ffffff;
+    --text: #372244;
+    --text-dim: #6b5f78;
+    --blue: #1548e1;
+    --blue-deep: #0000cc;
+    --green: #4cdf69;
+    --line: rgba(55, 34, 68, 0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+    color: var(--text);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    padding: 1.1rem clamp(1.25rem, 5vw, 4rem);
+  }
+  .navpill {
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 0.9rem 1.5rem;
+    box-shadow: 0 6px 24px rgba(21, 72, 225, 0.08);
+  }
+  .wordmark {
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .wordmark .b1 { color: var(--green); }
+  .wordmark .nw { color: var(--blue-deep); }
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 3.5rem clamp(1.25rem, 5vw, 4rem);
+  }
+  .hero { max-width: 760px; }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    margin-bottom: 1.6rem;
+  }
+  .status .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--green);
+  }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1.1rem;
+  }
+  h1 .accent { color: var(--blue); }
+  /* Firma de la marca: hairline con bloque verde, como en la web de México */
+  .rule {
+    display: flex;
+    align-items: center;
+    max-width: 420px;
+    margin-bottom: 1.4rem;
+  }
+  .rule::before {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .rule::after {
+    content: "";
+    width: 34px;
+    height: 9px;
+    background: var(--green);
+  }
+  .sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--text);
+    line-height: 1.65;
+    max-width: 52ch;
+    margin-bottom: 0.6rem;
+  }
+  .sub-en {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    max-width: 56ch;
+    margin-bottom: 2rem;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--blue);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 8px;
+    transition: background 0.25s ease, transform 0.15s ease;
+  }
+  .cta:hover { background: var(--blue-deep); }
+  .cta:active { transform: translateY(1px); }
+  .cta:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem clamp(1.25rem, 5vw, 4rem);
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+  footer a {
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1px;
+    transition: border-color 0.25s ease, color 0.25s ease;
+  }
+  footer a:hover { color: var(--blue); border-color: var(--blue); }
+  footer a:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero > * {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero > *:nth-child(2) { animation-delay: 0.08s; }
+    .hero > *:nth-child(3) { animation-delay: 0.16s; }
+    .hero > *:nth-child(4) { animation-delay: 0.24s; }
+    .hero > *:nth-child(5) { animation-delay: 0.32s; }
+    .hero > *:nth-child(6) { animation-delay: 0.4s; }
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="navpill">
+      <span class="wordmark"><span class="b1">B1</span> <span class="nw">Networks</span></span>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="status"><span class="dot" aria-hidden="true"></span>En construcción</span>
+      <h1>Muy pronto,<br>en <span class="accent">Europa</span>.</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="sub">Integradores de tecnología y soluciones TI para empresas. Estamos preparando nuestra llegada a la región.</p>
+      <p class="sub-en">Technology and IT solutions integrators for enterprises. We are preparing our arrival in Europe.</p>
+      <a class="cta" href="mailto:info@b1networks.eu">Escríbenos</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 B1 Networks</span>
+    <!-- TODO: confirmar email de contacto oficial -->
+    <a href="mailto:info@b1networks.eu">info@b1networks.eu</a>
+  </footer>
+</body>
+</html>
