@@ -37,28 +37,28 @@
   </div>
 </div>
 
-<header class="hero">
+<header class="hero textured tx-grid">
   <div class="wrap grid">
     <div>
       <span class="badge rise"><span class="dot" aria-hidden="true"></span>Partner oficial de Glean en EMEA</span>
       <h1 class="rise">La IA que <span class="accent">entiende</span> tu empresa.</h1>
       <p class="sub rise">Conectamos la plataforma de Work AI de Glean a los datos de tu negocio, con implementación y adopción que funcionan.</p>
       <div class="actions rise">
-        <a class="btn" href="#demo">Solicita una demo</a>
+        <a class="btn btn-ico" href="#demo">Solicita una demo <span class="ico" aria-hidden="true">&#8594;</span></a>
         <a class="link-quiet" href="#glean">Descubre Glean</a>
       </div>
     </div>
-    <aside class="metric-panel" aria-label="Resultados de Glean">
+    <div class="bezel"><aside class="metric-panel" aria-label="Resultados de Glean">
       <p class="kicker">Resultados de Glean</p>
       <div class="metric"><b>110 <span class="u">horas</span></b><span>ahorradas por usuario al año</span></div>
       <div class="metric"><b>93<span class="u">%</span></b><span>de adopción empresarial en menos de 2 años</span></div>
       <div class="metric"><b>&lt; 6 <span class="u">meses</span></b><span>para alcanzar el retorno de la inversión</span></div>
       <p class="src">Según datos publicados por Glean (glean.com)</p>
-    </aside>
+    </aside></div>
   </div>
 </header>
 
-<section class="cases" aria-label="Casos de éxito">
+<section class="cases textured tx-dots" aria-label="Casos de éxito">
   <div class="wrap">
     <div class="sec-head">
       <h2>Las empresas líderes ya trabajan con Work AI.</h2>
@@ -181,10 +181,10 @@
 </section>
 
 <div class="wrap" aria-hidden="true" style="padding-top:0">
-  <img src="../assets/img-reunion.jpg" alt="" loading="lazy" style="width:100%; border-radius:20px; display:block">
+  <div class="bezel"><img src="../assets/img-reunion.jpg" alt="" loading="lazy" style="width:100%"></div>
 </div>
 
-<section class="security" aria-label="Seguridad y cumplimiento">
+<section class="security textured tx-dots" aria-label="Seguridad y cumplimiento">
   <div class="wrap">
     <div class="sec-head">
       <h2>Seguridad y RGPD desde el primer día.</h2>
@@ -234,7 +234,7 @@
   </div>
 </section>
 
-<section class="contact" id="demo" aria-label="Solicitar demo">
+<section class="contact textured tx-grid" id="demo" aria-label="Solicitar demo">
   <div class="wrap grid">
     <div id="nosotros">
       <div class="sec-head" style="margin-bottom:1.5rem">
@@ -245,7 +245,7 @@
       <p style="color:var(--dim); font-size:0.95rem; max-width:52ch">B1 Networks lleva más de 13 años convirtiendo objetivos de negocio en soluciones tecnológicas, con operaciones en México, Brasil y ahora EMEA. Tecnología que funciona. Humanos que responden.</p>
     </div>
     
-    <form class="demo" action="https://formspree.io/f/xojgjbjp" method="POST">
+    <div class="bezel"><form class="demo" action="https://formspree.io/f/xojgjbjp" method="POST">
       <input type="hidden" name="_next" value="https://b1networks.eu/es/gracias.html">
       <label>Nombre
         <input type="text" name="nombre" required autocomplete="name">
@@ -274,7 +274,7 @@
         <span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>. Mis datos se usarán únicamente para responder a esta solicitud.</span>
       </label>
       <button class="btn" type="submit">Solicita una demo</button>
-    </form>
+    </form></div>
   </div>
 </section>
 
@@ -312,5 +312,6 @@
   </div>
 </footer>
 
+<script src="../assets/reveal.js" defer></script>
 </body>
 </html>

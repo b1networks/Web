@@ -11,6 +11,7 @@
   --line: rgba(55, 34, 68, 0.12);
   --radius: 12px;
   --shadow: 0 6px 24px rgba(21, 72, 225, 0.08);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -21,27 +22,64 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+/* Grano fílmico global: fijo, sin interacción, opacidad mínima */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Tramas de marca reutilizables */
+.textured { position: relative; }
+.textured > * { position: relative; z-index: 1; }
+.textured::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+/* Retícula fina difuminada (hero, contacto) */
+.tx-grid::before {
+  background-image:
+    radial-gradient(ellipse 75% 55% at 80% -5%, rgba(0, 219, 104, 0.055), transparent 62%),
+    linear-gradient(rgba(0, 0, 204, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 204, 0.045) 1px, transparent 1px);
+  background-size: auto, 64px 64px, 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 110% 95% at 50% 0%, black 25%, transparent 88%);
+  mask-image: radial-gradient(ellipse 110% 95% at 50% 0%, black 25%, transparent 88%);
+}
+/* Punteado microscópico (bandas lavanda) */
+.tx-dots::before {
+  background-image: radial-gradient(rgba(0, 0, 204, 0.07) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, black 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, black 55%, transparent 100%);
+}
 img { max-width: 100%; display: block; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
 
 /* ---------- Nav ---------- */
-.nav-outer { position: sticky; top: 0; z-index: 50; padding: 0.9rem 0; background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.85)); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-nav.main { display: flex; align-items: center; gap: 1.75rem; }
+.nav-outer { position: sticky; top: 0.9rem; z-index: 50; padding: 0; }
+nav.main { display: flex; align-items: center; gap: 1.6rem; background: rgba(255,255,255,0.86); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 999px; padding: 0.55rem 0.6rem 0.55rem 1.5rem; box-shadow: 0 12px 32px rgba(21, 72, 225, 0.10); }
 nav.main .logo img { height: 34px; width: auto; }
 nav.main ul { display: flex; gap: 1.5rem; list-style: none; margin-left: auto; }
 nav.main ul a { text-decoration: none; color: var(--ink); font-size: 0.92rem; font-weight: 500; }
 nav.main ul a:hover { color: var(--blue-cta); }
 .lang { font-size: 0.85rem; font-weight: 600; color: var(--dim); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.8rem; }
 .lang:hover { color: var(--blue-cta); border-color: var(--blue-cta); }
-.btn { display: inline-block; background: var(--blue-cta); color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.8rem 1.6rem; border-radius: 8px; border: none; cursor: pointer; transition: background 0.25s ease, transform 0.15s ease; }
+.btn { display: inline-block; background: var(--blue-cta); color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.8rem 1.6rem; border-radius: 8px; border: none; cursor: pointer; transition: background 0.45s var(--ease), transform 0.3s var(--ease); }
 .btn:hover { background: var(--blue); }
-.btn:active { transform: translateY(1px); }
+.btn:active { transform: scale(0.98); }
 .btn:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 .btn.small { padding: 0.55rem 1.2rem; font-size: 0.88rem; }
 @media (max-width: 900px) { nav.main ul { display: none; } }
 
 /* ---------- Hero ---------- */
-.hero { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3rem, 6vw, 5rem); background: linear-gradient(180deg, #ffffff 0%, var(--bg-1) 100%); }
+.hero { padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(3.5rem, 7vw, 6rem); background: linear-gradient(180deg, #ffffff 0%, var(--bg-1) 100%); }
 .hero .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.95rem; font-size: 0.82rem; font-weight: 600; color: var(--dim); margin-bottom: 1.5rem; }
 .badge .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
@@ -65,7 +103,7 @@ nav.main ul a:hover { color: var(--blue-cta); }
 @media (max-width: 900px) { .hero .grid { grid-template-columns: 1fr; } }
 
 /* ---------- Secciones ---------- */
-section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+section { padding: clamp(4.5rem, 9vw, 8rem) 0; }
 .sec-head { max-width: 720px; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .sec-head h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.9rem; }
 .sec-head p { color: var(--dim); font-size: 1.02rem; }
@@ -165,4 +203,23 @@ footer.site .bottom { border-top: 1px solid rgba(255,255,255,0.18); padding-top:
   .rise:nth-child(2) { animation-delay: 0.08s; }
   .rise:nth-child(3) { animation-delay: 0.16s; }
   @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+}
+
+
+/* ---------- Double-bezel: pieza dentro de bandeja ---------- */
+.bezel { background: rgba(0, 0, 204, 0.05); border: 1px solid rgba(0, 0, 204, 0.09); border-radius: 27px; padding: 7px; }
+.bezel > .metric-panel { border-radius: 20px; }
+.bezel > img { border-radius: 20px !important; display: block; }
+.bezel > form.demo { border-radius: 20px; }
+.bezel-img { border-radius: 20px; overflow: hidden; }
+
+/* ---------- CTA con flecha anidada ---------- */
+.btn-ico { display: inline-flex; align-items: center; gap: 0.7rem; padding-right: 0.55rem; }
+.btn-ico .ico { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.18); display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; transition: transform 0.5s var(--ease), background 0.5s var(--ease); }
+.btn-ico:hover .ico { transform: translate(3px, -1px); background: rgba(255,255,255,0.28); }
+
+/* ---------- Scroll-reveal (activado por JS, sin JS no oculta nada) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: var(--d, 0s); }
+  .reveal.in { opacity: 1; transform: none; }
 }
