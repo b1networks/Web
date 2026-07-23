@@ -25,12 +25,23 @@
   <div class="wrap">
     <nav class="main" aria-label="Principal">
       <a class="logo" href="#"><img src="../assets/logo-color.svg" alt="B1 Networks EMEA"></a>
-      <ul>
-        <li><a href="#glean">Glean</a></li>
-        <li><a href="#b1">Por qué B1</a></li>
-        <li><a href="#soluciones">Soluciones</a></li>
-        <li><a href="nosotros.html">Nosotros</a></li>
+      <ul class="nav-links">
+        <li class="dd">
+          <button class="dd-btn" type="button" aria-expanded="false">Soluciones<span class="chev" aria-hidden="true"></span></button>
+          <ul class="dd-menu">
+            <li><a href="#glean">Glean · IA empresarial</a></li>
+            <li><a href="#soluciones">Ecosistema B1: AV, observabilidad, BD y SOC</a></li>
+          </ul>
+        </li>
+        <li class="dd">
+          <button class="dd-btn" type="button" aria-expanded="false">Nosotros<span class="chev" aria-hidden="true"></span></button>
+          <ul class="dd-menu">
+            <li><a href="nosotros.html">Quiénes somos</a></li>
+            <li><a href="nosotros.html#por-que-b1">Por qué B1</a></li>
+          </ul>
+        </li>
       </ul>
+      <button class="burger" type="button" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
       <a class="lang" href="../en/" lang="en" hreflang="en">EN</a>
       <a class="btn small" href="#demo">Solicita una demo</a>
     </nav>
@@ -152,35 +163,15 @@
   </div>
 </section>
 
-<section id="b1" aria-label="Por qué con B1">
+<section id="b1" class="b1-strip" aria-label="Por qué B1">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>No somos un proveedor.<br>Somos tu brazo tecnológico.</h2>
-      <p>Desde el primer contacto hablas con ingenieros que entienden tu negocio. Preferimos perder una venta antes que venderte algo que no necesitas.</p>
-      <div class="rule" aria-hidden="true"></div>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <h3>Diagnóstico honesto</h3>
-        <p>Entendemos tu realidad sin vender nada. Te decimos qué necesitas, aunque sea nada.</p>
-      </div>
-      <div class="step">
-        <h3>Diseño de solución</h3>
-        <p>La solución exacta para tu caso, tu industria y tu tamaño. Nada genérico.</p>
-      </div>
-      <div class="step">
-        <h3>Implementación sin fricción</h3>
-        <p>Instalamos con tu equipo involucrado. Formamos a tu equipo y aseguramos la adopción.</p>
-      </div>
-      <div class="step">
-        <h3>Acompañamiento continuo</h3>
-        <p>Seguimos contigo mientras adoptas, optimizas y escalas. No desaparecemos.</p>
-      </div>
-    </div>
+    <h2>No somos un proveedor.<br>Somos tu brazo tecnológico.</h2>
+    <p>Ingenieros desde el primer contacto, implementación con adopción real y acompañamiento que no desaparece tras la venta.</p>
+    <a class="link-quiet" href="nosotros.html#por-que-b1">Conoce cómo trabajamos</a>
   </div>
 </section>
 
-<div class="wrap" aria-hidden="true" style="padding-top:0">
+<div class="wrap img-band" aria-hidden="true">
   <div class="bezel"><img src="../assets/img-reunion.jpg" alt="" loading="lazy" style="width:100%"></div>
 </div>
 
@@ -210,22 +201,22 @@
       <div class="rule" aria-hidden="true"></div>
     </div>
     <div class="pillars-grid">
-      <div class="pillar tint-a">
+      <div class="pillar tint-a" id="av">
         <span class="tag">AV / UCaaS</span>
         <h3>Colaboración sin fricción</h3>
         <p>Salas de videoconferencia a medida, telefonía en la nube y comunicación que no falla en el momento crítico.</p>
       </div>
-      <div class="pillar tint-b">
+      <div class="pillar tint-b" id="observabilidad">
         <span class="tag">Observabilidad</span>
         <h3>Visibilidad total de tu TI</h3>
         <p>Monitorización proactiva 24/7 con alertas y dashboards en tiempo real. Saber qué pasa antes de que algo falle.</p>
       </div>
-      <div class="pillar tint-c">
+      <div class="pillar tint-c" id="bases-datos">
         <span class="tag">Bases de datos</span>
         <h3>Nivel enterprise, a una fracción del coste</h3>
         <p>EDB + PostgreSQL: capacidades enterprise para tus datos críticos con un licenciamiento muy inferior al tradicional.</p>
       </div>
-      <div class="pillar tint-d">
+      <div class="pillar tint-d" id="soc">
         <span class="tag">SOC administrado</span>
         <h3>Ciberseguridad activa</h3>
         <p>Detección de amenazas en tiempo real, aislamiento de ataques y copias de seguridad automatizadas, operado por expertos 24/7.</p>
@@ -289,7 +280,7 @@
         <h4>Secciones</h4>
         <ul>
           <li><a href="#glean">Glean</a></li>
-          <li><a href="#b1">Por qué B1</a></li>
+          <li><a href="nosotros.html#por-que-b1">Por qué B1</a></li>
           <li><a href="#soluciones">Soluciones</a></li>
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="#demo">Solicita una demo</a></li>

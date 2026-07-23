@@ -46,12 +46,23 @@
   <div class="wrap">
     <nav class="main" aria-label="Main">
       <a class="logo" href="./"><img src="../assets/logo-color.svg" alt="B1 Networks EMEA"></a>
-      <ul>
-        <li><a href="./#glean">Glean</a></li>
-        <li><a href="./#b1">Why B1</a></li>
-        <li><a href="./#solutions">Solutions</a></li>
-        <li><a href="about.html" aria-current="page">About</a></li>
+      <ul class="nav-links">
+        <li class="dd">
+          <button class="dd-btn" type="button" aria-expanded="false">Solutions<span class="chev" aria-hidden="true"></span></button>
+          <ul class="dd-menu">
+            <li><a href="./#glean">Glean · Enterprise AI</a></li>
+            <li><a href="./#solutions">B1 ecosystem: AV, observability, DB and SOC</a></li>
+          </ul>
+        </li>
+        <li class="dd">
+          <button class="dd-btn" type="button" aria-expanded="false">About<span class="chev" aria-hidden="true"></span></button>
+          <ul class="dd-menu">
+            <li><a href="about.html" aria-current="page">Who we are</a></li>
+            <li><a href="about.html#why-b1">Why B1</a></li>
+          </ul>
+        </li>
       </ul>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
       <a class="lang" href="../es/nosotros.html" lang="es" hreflang="es">ES</a>
       <a class="btn small" href="./#demo">Request a demo</a>
     </nav>
@@ -98,6 +109,34 @@
       <div class="value">
         <h3>End-to-end partnership</h3>
         <p>Pre-sales, implementation and after-sales. We stay when others have already disappeared.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why-b1" aria-label="How we work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How we work: from diagnosis to adoption.</h2>
+      <p>From the first call you talk to engineers who understand your business. We would rather lose a sale than sell you something you do not need.</p>
+      <div class="rule" aria-hidden="true"></div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Honest diagnosis</h3>
+        <p>We study your situation without selling anything. We tell you what you need, even if it is nothing.</p>
+      </div>
+      <div class="step">
+        <h3>Solution design</h3>
+        <p>The exact solution for your case, industry and size. Nothing generic.</p>
+      </div>
+      <div class="step">
+        <h3>Frictionless implementation</h3>
+        <p>We deploy with your team involved. We train them and secure adoption.</p>
+      </div>
+      <div class="step">
+        <h3>Ongoing partnership</h3>
+        <p>We stay while you adopt, optimise and scale. We do not disappear.</p>
       </div>
     </div>
   </div>

@@ -19,3 +19,28 @@
   }, { threshold: 0.18, rootMargin: "0px 0px -40px 0px" });
   els.forEach(function (el) { io.observe(el); });
 })();
+
+(function () {
+  document.querySelectorAll(".dd-btn").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var li = btn.parentNode;
+      document.querySelectorAll(".dd.open").forEach(function (o) { if (o !== li) o.classList.remove("open"); });
+      li.classList.toggle("open");
+      btn.setAttribute("aria-expanded", li.classList.contains("open"));
+    });
+  });
+  document.addEventListener("click", function () {
+    document.querySelectorAll(".dd.open").forEach(function (o) { o.classList.remove("open"); });
+  });
+  var burger = document.querySelector(".burger");
+  if (burger) {
+    burger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var nav = document.querySelector("nav.main");
+      nav.classList.toggle("open");
+      burger.classList.toggle("x");
+      burger.setAttribute("aria-expanded", nav.classList.contains("open"));
+    });
+  }
+})();

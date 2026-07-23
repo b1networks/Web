@@ -25,12 +25,23 @@
   <div class="wrap">
     <nav class="main" aria-label="Main">
       <a class="logo" href="#"><img src="../assets/logo-color.svg" alt="B1 Networks EMEA"></a>
-      <ul>
-        <li><a href="#glean">Glean</a></li>
-        <li><a href="#b1">Why B1</a></li>
-        <li><a href="#solutions">Solutions</a></li>
-        <li><a href="about.html">About</a></li>
+      <ul class="nav-links">
+        <li class="dd">
+          <button class="dd-btn" type="button" aria-expanded="false">Solutions<span class="chev" aria-hidden="true"></span></button>
+          <ul class="dd-menu">
+            <li><a href="#glean">Glean · Enterprise AI</a></li>
+            <li><a href="#solutions">B1 ecosystem: AV, observability, DB and SOC</a></li>
+          </ul>
+        </li>
+        <li class="dd">
+          <button class="dd-btn" type="button" aria-expanded="false">About<span class="chev" aria-hidden="true"></span></button>
+          <ul class="dd-menu">
+            <li><a href="about.html">Who we are</a></li>
+            <li><a href="about.html#why-b1">Why B1</a></li>
+          </ul>
+        </li>
       </ul>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
       <a class="lang" href="../es/" lang="es" hreflang="es">ES</a>
       <a class="btn small" href="#demo">Request a demo</a>
     </nav>
@@ -152,35 +163,15 @@
   </div>
 </section>
 
-<section id="b1" aria-label="Why B1">
+<section id="b1" class="b1-strip" aria-label="Why B1">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Not a vendor.<br>Your technology arm.</h2>
-      <p>From the first call you talk to engineers who understand your business. We would rather lose a sale than sell you something you do not need.</p>
-      <div class="rule" aria-hidden="true"></div>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <h3>Honest diagnosis</h3>
-        <p>We study your situation without selling anything. We tell you what you need, even if it is nothing.</p>
-      </div>
-      <div class="step">
-        <h3>Solution design</h3>
-        <p>The exact solution for your case, industry and size. Nothing generic.</p>
-      </div>
-      <div class="step">
-        <h3>Frictionless implementation</h3>
-        <p>We deploy with your team involved. We train them and secure adoption.</p>
-      </div>
-      <div class="step">
-        <h3>Ongoing partnership</h3>
-        <p>We stay while you adopt, optimise and scale. We do not disappear.</p>
-      </div>
-    </div>
+    <h2>Not a vendor.<br>Your technology arm.</h2>
+    <p>Engineers from the first call, implementation with real adoption, and a partner who does not disappear after the sale.</p>
+    <a class="link-quiet" href="about.html#why-b1">See how we work</a>
   </div>
 </section>
 
-<div class="wrap" aria-hidden="true" style="padding-top:0">
+<div class="wrap img-band" aria-hidden="true">
   <div class="bezel"><img src="../assets/img-reunion.jpg" alt="" loading="lazy" style="width:100%"></div>
 </div>
 
@@ -210,22 +201,22 @@
       <div class="rule" aria-hidden="true"></div>
     </div>
     <div class="pillars-grid">
-      <div class="pillar tint-a">
+      <div class="pillar tint-a" id="av">
         <span class="tag">AV / UCaaS</span>
         <h3>Frictionless collaboration</h3>
         <p>Custom video conferencing rooms, cloud telephony and communication that never fails at the critical moment.</p>
       </div>
-      <div class="pillar tint-b">
+      <div class="pillar tint-b" id="observability">
         <span class="tag">Observability</span>
         <h3>Full visibility of your IT</h3>
         <p>Proactive 24/7 monitoring with real-time alerts and dashboards. Know what is happening before something fails.</p>
       </div>
-      <div class="pillar tint-c">
+      <div class="pillar tint-c" id="databases">
         <span class="tag">Databases</span>
         <h3>Enterprise grade, without the price</h3>
         <p>EDB + PostgreSQL: enterprise capabilities for your critical data at a fraction of traditional licensing.</p>
       </div>
-      <div class="pillar tint-d">
+      <div class="pillar tint-d" id="soc">
         <span class="tag">Managed SOC</span>
         <h3>Active cybersecurity</h3>
         <p>Real-time threat detection, attack isolation and automated backup, operated by experts 24/7.</p>
@@ -289,7 +280,7 @@
         <h4>Sections</h4>
         <ul>
           <li><a href="#glean">Glean</a></li>
-          <li><a href="#b1">Why B1</a></li>
+          <li><a href="about.html#why-b1">Why B1</a></li>
           <li><a href="#solutions">Solutions</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="#demo">Request a demo</a></li>
